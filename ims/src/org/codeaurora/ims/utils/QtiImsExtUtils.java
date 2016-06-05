@@ -31,6 +31,7 @@ package org.codeaurora.ims.utils;
 
 import android.content.ContentResolver;
 import android.content.Context;
+import android.os.SystemProperties;
 
 /**
  * This class contains QtiImsExt specific utiltity functions.
@@ -67,6 +68,9 @@ public class QtiImsExtUtils {
 
     /* Call transfer extra key */
     public static final String QTI_IMS_TRANSFER_EXTRA_KEY = "transferType";
+
+    /* Incoming conference call extra key */
+    public static final String QTI_IMS_INCOMING_CONF_EXTRA_KEY = "incomingConference";
 
     /**
      * Private constructor for QtiImsExtUtils as we don't want to instantiate this class
@@ -107,6 +111,6 @@ public class QtiImsExtUtils {
      * Returns true if enabled, or false otherwise.
      */
     public static boolean isCallTransferEnabled(Context context) {
-        return false;
+        return SystemProperties.getBoolean("persist.radio.ims_call_transfer", false);
     }
 }
