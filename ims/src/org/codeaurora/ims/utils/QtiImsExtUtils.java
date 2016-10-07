@@ -31,6 +31,7 @@ package org.codeaurora.ims.utils;
 
 import android.content.ContentResolver;
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.os.PersistableBundle;
 import android.os.SystemProperties;
 import android.telephony.CarrierConfigManager;
@@ -230,6 +231,11 @@ public class QtiImsExtUtils {
     }
 
     private static PersistableBundle getConfigForPhoneId(Context context, int phoneId) {
+        if (context == null) {
+            Log.e(LOG_TAG, "getConfigForPhoneId context is null");
+            return null;
+        }
+
         CarrierConfigManager configManager = (CarrierConfigManager) context.getSystemService(
                 Context.CARRIER_CONFIG_SERVICE);
         if (configManager == null) {
@@ -279,5 +285,17 @@ public class QtiImsExtUtils {
             return subscriptionManager.INVALID_SUBSCRIPTION_ID;
         }
         return subInfo.getSubscriptionId();
+    }
+
+    public static String getStaticImageUriStr(ContentResolver contentResolver) {
+        return null;
+    }
+
+    public static Bitmap getStaticImage(Context context, int reqWidth, int reqHeight) {
+        return null;
+    }
+
+    public static boolean shallTransmitStaticImage(Context context) {
+       return false;
     }
 }
