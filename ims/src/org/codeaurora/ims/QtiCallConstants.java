@@ -170,6 +170,9 @@ public class QtiCallConstants {
     /* Upgrade/downgrade of a volte/vt call is rejected due to low battery */
     public static final int CAUSE_CODE_SESSION_MODIFY_REQUEST_LOW_BATTERY = 12;
 
+    /* Downgrade of a vt call generic ex: remote user accepted as volte call */
+    public static final int CAUSE_CODE_SESSION_MODIFY_DOWNGRADE_GENERIC = 13;
+
     /* Session modification cause extra key name */
     public static final String SESSION_MODIFICATION_CAUSE_EXTRA_KEY = "SessionModificationCause";
 
