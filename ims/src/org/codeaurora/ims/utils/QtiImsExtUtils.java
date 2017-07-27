@@ -40,6 +40,7 @@ import android.os.SystemProperties;
 import android.telephony.CarrierConfigManager;
 import android.telephony.SubscriptionInfo;
 import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
 import android.util.Log;
 
 import java.io.File;
@@ -58,9 +59,6 @@ public class QtiImsExtUtils {
 
     public static final String QTI_IMS_CALL_DEFLECT_NUMBER =
             "ims_call_deflect_number";
-
-    /* Call deflect setting name */
-    public static final String QTI_IMS_DEFLECT_ENABLED = "qti.ims.call_deflect";
 
     /* Default success value */
     public static final int QTI_IMS_REQUEST_SUCCESS = 0;
@@ -90,6 +88,9 @@ public class QtiImsExtUtils {
 
     /* Call transfer extra key */
     public static final String QTI_IMS_TRANSFER_EXTRA_KEY = "transferType";
+
+    /* Ims phoneId extra key */
+    public static final String QTI_IMS_PHONE_ID_EXTRA_KEY = "phoneId";
 
     /* Constants used for VOPS and SSAC feature */
     // Intent action
@@ -128,6 +129,17 @@ public class QtiImsExtUtils {
     public static final int QTI_IMS_HO_DISABLE_ALL = 0x02;
     public static final int QTI_IMS_HO_ENABLED_WLAN_TO_WWAN_ONLY = 0x03;
     public static final int QTI_IMS_HO_ENABLED_WWAN_TO_WLAN_ONLY = 0x04;
+
+    /*Rcs app config params */
+    public static final int QTI_IMS_SMS_APP_INVALID = -1;
+    public static final int QTI_IMS_SMS_APP_SELECTION_NOT_ALLOWED = 0;
+    public static final int QTI_IMS_SMS_APP_RCS = 1;
+    public static final int QTI_IMS_SMS_APP_NOT_RCS = 2;
+
+    /*Vvm app config params */
+    public static final int QTI_IMS_VVM_APP_INVALID = -1;
+    public static final int QTI_IMS_VVM_APP_NOT_RCS = 0;
+    public static final int QTI_IMS_VVM_APP_RCS = 1;
 
     /**
      * Private constructor for QtiImsExtUtils as we don't want to instantiate this class
@@ -393,6 +405,16 @@ public class QtiImsExtUtils {
     }
 
     /**
+     * This API checks to see whether VoWiFi call quality feature is enabled or not.
+     * @param phoneId phone Id to read the configuration for specific subscription.
+     * @param context context for getting the VoWiFi call quality config value.
+     * Returns true if enabled, or false otherwise.
+     */
+    public static boolean isVoWiFiCallQualityEnabled(int phoneId, Context context) {
+        return isCarrierConfigEnabled(phoneId, context, QtiCarrierConfigs.VOWIFI_CALL_QUALITY);
+    }
+
+    /**
      * Check is carrier one supported or not
      */
     public static boolean isCarrierOneSupported() {
@@ -414,11 +436,6 @@ public class QtiImsExtUtils {
         }
 
         return b.getBoolean(carrierConfig, false);
-    }
-
-    //TODO not removing this deprecated API to avoid compilation errors.
-    public static boolean allowVideoCallsInLowBattery(Context context) {
-        return allowVideoCallsInLowBattery(QtiCallConstants.INVALID_PHONE_ID, context);
     }
 
     public static boolean allowVideoCallsInLowBattery(int phoneId, Context context) {
@@ -483,5 +500,55 @@ public class QtiImsExtUtils {
             return subscriptionManager.INVALID_SUBSCRIPTION_ID;
         }
         return subInfo.getSubscriptionId();
+    }
+
+    // Returns true if global setting has stored value as true
+    public static boolean isRttOn(Context context) {
+        return (getRttMode(context) !=  QtiCallConstants.RTT_MODE_DISABLED);
+
+    }
+
+    // Returns value of RTT mode
+    public static int getRttMode(Context context) {
+        return (android.provider.Settings.Global.getInt(context.getContentResolver(),
+                QtiCallConstants.QTI_IMS_RTT_MODE, 0));
+    }
+
+    // Sets RTT mode to global settings
+    public static void setRttMode(boolean value, Context context) {
+       android.provider.Settings.Global.putInt(context.getContentResolver(),
+                QtiCallConstants.QTI_IMS_RTT_MODE, value ? 1 : 0);
+    }
+
+    // Returns true if Carrier supports RTT
+    public static boolean isRttSupported(int phoneId, Context context) {
+        return (isCarrierConfigEnabled(phoneId, context
+                , QtiCarrierConfigs.KEY_CARRIER_RTT_SUPPORTED));
+    }
+
+    // Returns true if Carrier supports RTT for Video Calls
+    public static boolean isRttSupportedOnVtCalls(int phoneId, Context context) {
+        return (isCarrierConfigEnabled(phoneId, context,
+                QtiCarrierConfigs.KEY_CARRIER_RTT_SUPPORTED_ON_VTCALLS));
+    }
+
+    // Returns true if Carrier supports RTT upgrade
+    // False otherwise
+    public static boolean isRttUpgradeSupported(int phoneId, Context context) {
+        return (isCarrierConfigEnabled(phoneId, context,
+                QtiCarrierConfigs.KEY_CARRIER_RTT_UPGRADE_SUPPORTED));
+    }
+
+    // Utility to get the RTT Mode that is set through adb property
+    // Mode can be either RTT_MODE_DISABLED or RTT_MODE_FULL
+    public static int getRttOperatingMode(Context context) {
+        int mode = SystemProperties.getInt(QtiCallConstants.PROPERTY_RTT_OPERATING_MODE, 0);
+        return mode;
+    }
+
+    // Returns true if Carrier supports Call deflection
+    public static boolean isCallDeflectionSupported(int phoneId, Context context) {
+        return (isCarrierConfigEnabled(phoneId, context,
+                QtiCarrierConfigs.KEY_CARRIER_IMS_CALL_DEFLECT_SUPPORTED));
     }
 }

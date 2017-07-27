@@ -43,6 +43,7 @@ import android.os.Bundle;
 import android.provider.ContactsContract;
 import android.provider.ContactsContract.Contacts;
 import android.telecom.PhoneAccount;
+import android.telecom.PhoneAccountHandle;
 import android.telecom.TelecomManager;
 import android.telecom.VideoProfile;
 import android.telephony.PhoneNumberUtils;
@@ -61,6 +62,7 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.Toast;
+import java.util.List;
 import android.util.Log;
 
 /**
@@ -147,7 +149,9 @@ public class ConfURIDialer extends Activity {
 
         final boolean isVideoConfUriDialEnabled = this.getResources().getBoolean(
                 R.bool.video_conference_uri_call_enabled);
-        if (isVideoConfUriDialEnabled /* is video conference call enabled? */) {
+        // Show video call buttton if video calling is enabled and not in add participant mode.
+        if (isVideoConfUriDialEnabled && isVideoTelephonyAvailable() &&
+                !(mIsAddParticipants && mIsInCall)) {
             mVideoCallButton.setEnabled(true);
             mVideoCallButton.setVisibility(View.VISIBLE);
         }
@@ -202,6 +206,9 @@ public class ConfURIDialer extends Activity {
         mStartCallButton.setOnClickListener(new Button.OnClickListener() {
             @Override
             public void onClick(View arg0) {
+                //Disable call buttons to prevent multiple clicks.
+                mStartCallButton.setEnabled(false);
+                mVideoCallButton.setEnabled(false);
                 mEditNumber = mEditText.getText().toString();
                 Log.d(TAG, "onClick of CallButton number = " + mEditNumber);
                 startButtonPressed(mEditNumber, false /*isVideoCall*/);
@@ -211,6 +218,9 @@ public class ConfURIDialer extends Activity {
         mVideoCallButton.setOnClickListener(new Button.OnClickListener() {
             @Override
             public void onClick(View arg0) {
+                //Disable call buttons to prevent multiple clicks.
+                mVideoCallButton.setEnabled(false);
+                mStartCallButton.setEnabled(false);
                 mEditNumber = mEditText.getText().toString();
                 Log.d(TAG, "onClick of VideoCallButton number = " + mEditNumber);
                 startButtonPressed(mEditNumber, true /*isVideoCall*/);
@@ -267,7 +277,7 @@ public class ConfURIDialer extends Activity {
     }
 
     private Intent buildDialIntent(Uri uri, boolean isVideoCall) {
-        Intent intent = new Intent(Intent.ACTION_CALL, uri);
+        Intent intent = new Intent(Intent.ACTION_CALL_PRIVILEGED, uri);
         intent.putExtra(
                 TelecomManager.EXTRA_START_CALL_WITH_VIDEO_STATE,
                 isVideoCall ? VideoProfile.STATE_BIDIRECTIONAL : VideoProfile.STATE_AUDIO_ONLY);
@@ -290,6 +300,24 @@ public class ConfURIDialer extends Activity {
     /** @return true if the EditText of phone number or uri digit is empty. */
     private boolean isDigitsEmpty() {
         return mEditText.length() == 0;
+    }
+
+    private boolean isVideoTelephonyAvailable() {
+        TelecomManager telecommMgr =
+                (TelecomManager) mContext.getSystemService(Context.TELECOM_SERVICE);
+        if (telecommMgr == null) {
+            return false;
+        }
+        List<PhoneAccountHandle> accountHandles = telecommMgr.getCallCapablePhoneAccounts();
+        for (PhoneAccountHandle accountHandle : accountHandles) {
+            PhoneAccount account = telecommMgr.getPhoneAccount(accountHandle);
+            if (account != null) {
+                if (account.hasCapabilities(PhoneAccount.CAPABILITY_VIDEO_CALLING)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private Intent getAddParticipantsCallIntent(String numbers){
@@ -325,6 +353,10 @@ public class ConfURIDialer extends Activity {
         if (intent != null) {
             startActivity(intent);
             finish();
+        } else {
+            //Enable call buttons if process button click failed.
+            mStartCallButton.setEnabled(true);
+            mVideoCallButton.setEnabled(true);
         }
     }
 
