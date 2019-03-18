@@ -37,6 +37,7 @@ import org.codeaurora.internal.Token;
 import org.codeaurora.internal.BearerAllocationStatus;
 import org.codeaurora.internal.UpperLayerIndInfo;
 import org.codeaurora.internal.NrConfigType;
+import org.codeaurora.internal.NrIconType;
 
 
 interface INetworkCallback {
@@ -50,4 +51,6 @@ interface INetworkCallback {
             in SignalStrength signalStrength);
     void on5gConfigInfo(int slotId, in Token token, in Status status,
             in NrConfigType nrConfigType);
+    void onNrIconType(int slotId, in Token token, in Status status,
+            in NrIconType nrIconType);
 }
