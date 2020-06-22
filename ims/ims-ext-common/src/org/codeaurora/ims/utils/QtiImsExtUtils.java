@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2015-2017, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2015-2017, 2020 The Linux Foundation. All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are
@@ -75,23 +75,6 @@ public class QtiImsExtUtils {
 
     public static final String QTI_IMS_STATIC_IMAGE_SETTING =
             "ims_vt_call_static_image";
-
-    /* name for call transfer setting */
-    private static final String IMS_CALL_TRANSFER_SETTING = "ims_call_transfer";
-
-    /**
-     * Definitions for the call transfer type. For easier implementation,
-     * the transfer type is defined as a bit mask value.
-     */
-    //Value representing blind call transfer type
-    public static final int QTI_IMS_BLIND_TRANSFER = 0x01;
-    //Value representing assured call transfer type
-    public static final int QTI_IMS_ASSURED_TRANSFER = 0x02;
-    //Value representing consultative call transfer type
-    public static final int QTI_IMS_CONSULTATIVE_TRANSFER = 0x04;
-
-    /* Call transfer extra key */
-    public static final String QTI_IMS_TRANSFER_EXTRA_KEY = "transferType";
 
     /* Ims phoneId extra key */
     public static final String QTI_IMS_PHONE_ID_EXTRA_KEY = "phoneId";
@@ -389,15 +372,6 @@ public class QtiImsExtUtils {
         return isCarrierConfigEnabled(phoneId, context, QtiCarrierConfigs.SHOW_VIDEO_QUALITY_UI);
     }
 
-    /***
-     * Checks if the IMS call transfer property is enabled or not.
-     * Returns true if enabled, or false otherwise.
-     */
-    public static boolean isCallTransferEnabled(Context context) {
-        return Settings.Global.getInt(context.getContentResolver(), IMS_CALL_TRANSFER_SETTING, 0)
-                == 1;
-    }
-
    /**
      * This API checks to see whether we are going to use ui extension for video call or not.
      * @param context context for getting video call ui ext configuration value
@@ -640,5 +614,27 @@ public class QtiImsExtUtils {
     public static boolean canAcceptAsOneWayVideo(int phoneId, Context context) {
         return (isCarrierConfigEnabled(phoneId, context,
                 QtiCarrierConfigs.ALLOW_ONE_WAY_ACCEPT_FOR_VIDEO_CALL));
+    }
+
+    // Returns true if Carrier supports Call Composer
+    public static boolean isCallComposerSupported(int phoneId, Context context) {
+        return isCarrierConfigEnabled(phoneId, context,
+                QtiCarrierConfigs.KEY_CARRIER_CALL_COMPOSER_SUPPORTED);
+    }
+
+    // Stores user setting for Call Composer
+    public static void setCallComposerMode(ContentResolver contentResolver, int phoneId,
+            boolean turnOn) {
+        final int value = turnOn ? QtiCallConstants.CALL_COMPOSER_ENABLED :
+                QtiCallConstants.CALL_COMPOSER_DISABLED;
+        android.provider.Settings.Global.putInt(contentResolver,
+                QtiCallConstants.IMS_CALL_COMPOSER + phoneId, value);
+    }
+
+    // retrieves the stored user setting from the database per phone id
+    public static int getCallComposerMode(ContentResolver contentResolver, int phoneId) {
+        return android.provider.Settings.Global.getInt(contentResolver,
+                QtiCallConstants.IMS_CALL_COMPOSER + phoneId,
+                QtiCallConstants.AUTO_REJECT_CALL_DISABLED);
     }
 }
