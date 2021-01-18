@@ -1,3 +1,5 @@
+ifneq ($(TARGET_NO_TELEPHONY), true)
+
 LOCAL_PATH:= $(call my-dir)
 
 include $(CLEAR_VARS)
@@ -14,3 +16,5 @@ LOCAL_CERTIFICATE := platform
 LOCAL_MODULE_OWNER := qti
 
 include $(BUILD_PACKAGE)
+
+endif # TARGET_NO_TELEPHONY
