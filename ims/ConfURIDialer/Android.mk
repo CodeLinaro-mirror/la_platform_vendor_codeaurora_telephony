@@ -1,3 +1,5 @@
+ifneq ($(TARGET_NO_TELEPHONY), true)
+
 LOCAL_PATH:= $(call my-dir)
 
 include $(CLEAR_VARS)
@@ -12,3 +14,5 @@ LOCAL_SDK_VERSION := system_current
 LOCAL_CERTIFICATE := platform
 
 include $(BUILD_PACKAGE)
+
+endif # TARGET_NO_TELEPHONY
