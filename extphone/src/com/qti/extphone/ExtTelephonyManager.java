@@ -1229,6 +1229,34 @@ public class ExtTelephonyManager {
         }
     }
 
+    public Token setECallOperatingMode(int slot, int oprtMode, Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, "Service not connected!");
+            return token;
+        }
+        try {
+            token = mExtTelephonyService.setECallOperatingMode(slot, oprtMode, client);
+        } catch (RemoteException e) {
+            Log.e(LOG_TAG, "sendSetECallOperatingMode, remote exception", e);
+        }
+        return token;
+    }
+
+    public Token getECallOperatingMode(int slot, Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, "Service not connected!");
+            return token;
+        }
+        try {
+            token = mExtTelephonyService.getECallOperatingMode(slot, client);
+        } catch (RemoteException e) {
+            Log.e(LOG_TAG, "sendGetECallOperatingMode, remote exception", e);
+        }
+        return token;
+    }
+
     private void log(String str) {
         if (DBG) {
             Log.d(LOG_TAG, str);

@@ -625,4 +625,28 @@ interface IExtPhone {
      * @return - persoUnlockStatus which can be generally temporary or permanent.
      */
     QtiPersoUnlockStatus getSimPersoUnlockStatus(int slotId);
+
+    /**
+    * Set ECall operation Mode
+    *
+    * @param - slotId slot ID
+    * @param - oprtMode operating mode
+    * @param client - Client registered with package name to receive callbacks.
+    * @return - Integer Token can be used to compare with the response, null Token value
+    *        can be returned if request cannot be processed.
+    *
+    * Response function is IExtPhoneCallback#onSetECallOperatingModeResponse().
+    */
+    Token setECallOperatingMode(int slotId, int oprtMode, in Client client);
+
+    /**
+    * Get ECall operation Mode
+    *
+    * @param - slotId slot ID
+    * @param client - Client registered with package name to receive callbacks.
+    * @return - operating mode value.
+    *
+    * Response function is IExtPhoneCallback#onGetECallOperatingModeResponse().
+    */
+    Token getECallOperatingMode(int slotId, in Client client);
 }

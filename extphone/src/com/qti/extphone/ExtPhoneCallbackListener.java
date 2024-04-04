@@ -78,6 +78,9 @@ public class ExtPhoneCallbackListener {
     public static final int EVENT_SET_DUAL_DATA_USER_PREFERENCE_RESPONSE = 40;
     public static final int EVENT_ON_DUAL_DATA_RECOMMENDATION = 41;
     public static final int EVENT_ON_SIM_PERSO_UNLOCK_STATUS_CHANGE = 42;
+    public static final int EVENT_ECALL_SET_OPRT_MODE = 43;
+    public static final int EVENT_ECALL_GET_OPRT_MODE = 44;
+    public static final int EVENT_ECALL_OPRT_MODE_CHANGE = 45;
 
     private Handler mHandler;
     IExtPhoneCallback mCallback = new IExtPhoneCallbackStub(this);
@@ -531,6 +534,40 @@ public class ExtPhoneCallbackListener {
                                     "EVENT_ON_SIM_PERSO_UNLOCK_STATUS_CHANGE : Exception = " + e);
                         }
                         break;
+
+                    case EVENT_ECALL_SET_OPRT_MODE:
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onSetECallOperatingModeResponse( result.mSlotId,
+                                    result.mToken, result.mStatus, (int) result.mData);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_SET_OPRT_MODE : Exception = " + e);
+                        }
+                        break;
+                    case EVENT_ECALL_GET_OPRT_MODE:
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onGetECallOperatingModeResponse( result.mSlotId,
+                                    result.mToken, result.mStatus, result.mError, (int) result.mData);
+                        } catch (RemoteException e) {
+                            Log.e(TAG,
+                                    "EVENT_ECALL_GET_OPRT_MODE : Exception = " + e);
+                        }
+                        break;
+
+                    case EVENT_ECALL_OPRT_MODE_CHANGE:
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onECallOperatingModeChange(result.mSlotId, result.mToken,
+                                    result.mStatus, (int) result.mData);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ON_ECALL_OPRT_CHANGE : Exception = " + e);
+                        }
+                        break;
+
                     default :
                         Log.d(TAG, "default : " + msg.what);
                 }
@@ -772,6 +809,24 @@ public class ExtPhoneCallbackListener {
             throws RemoteException {
         Log.d(TAG, "UNIMPLEMENTED: onSimPersoUnlockStatusChange: slotId = "
                 + slotId + " persoUnlockStatus = " + persoUnlockStatus);
+    }
+
+    public void onSetECallOperatingModeResponse(int slotId, Token token, Status status,
+            int errorCode) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onSetECallOperatingModeResponse: slotId = " + slotId + " token = " + token +
+                " status" + status + " errorCode = " + errorCode);
+    }
+
+    public void onGetECallOperatingModeResponse(int slotId, Token token ,Status status,
+            int errorCode, int oprtMode) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onGetECallOperatingModeResponse: slotId = " + slotId + " token = " + token +
+                " status" + status + " errorCode = " + errorCode +" oprtMode " + oprtMode);
+    }
+
+    public void onECallOperatingModeChange(int slotId, Token token ,Status status, int oprtMode)
+            throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onECallOperatingModeChange: slotId = " + slotId + " token = " + token +
+                " status" + status + " oprtMode " + oprtMode);
     }
 
     private static class IExtPhoneCallbackStub extends IExtPhoneCallback.Stub {
@@ -1056,6 +1111,23 @@ public class ExtPhoneCallbackListener {
                 throws RemoteException {
             send(EVENT_ON_SIM_PERSO_UNLOCK_STATUS_CHANGE, 0, 0,
                     new Result(slotId, null, null, -1, persoUnlockStatus));
+        }
+
+        @Override
+        public void onSetECallOperatingModeResponse(int slotId, Token token, Status status,
+            int errorCode) throws RemoteException {
+            send(EVENT_ECALL_SET_OPRT_MODE, 0, 0, new Result(slotId, token, status, errorCode, 0));
+        }
+        @Override
+        public void onGetECallOperatingModeResponse(int slotId, Token token, Status status,
+            int errorCode, int oprtMode) throws RemoteException {
+            send(EVENT_ECALL_GET_OPRT_MODE, 0, 0, new Result(slotId, token, status, errorCode, oprtMode));
+        }
+
+        @Override
+        public void onECallOperatingModeChange(int slotId, Token token, Status status, int oprtMode) throws
+                RemoteException {
+            send(EVENT_ECALL_OPRT_MODE_CHANGE, 0, 0, new Result(slotId, token, status, 0, oprtMode));
         }
 
         class Result {

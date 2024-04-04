@@ -404,4 +404,35 @@ interface IExtPhoneCallback {
      * @param - persoUnlockStatus which can be generally temporary or permanent.
      */
     void onSimPersoUnlockStatusChange(int slotId, in QtiPersoUnlockStatus persoUnlockStatus);
+
+    /**
+     * Response to SetECallOperatingMode
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in SetECallOperatingMode
+     * @param status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     */
+    void onSetECallOperatingModeResponse(int slotId, in Token token, in Status status, int errorCode);
+
+    /**
+     * Response to GetECallOperatingMode
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in GetECallOperatingMode
+     * @param status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     * @param - oprtMode operating mode value
+     */
+    void onGetECallOperatingModeResponse(int slotId, in Token token, in Status status, int errorCode, int oprtMode);
+
+    /**
+     * Indication sent when operation mode is changed
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in onECallOperatingModeChange
+     * @param status SUCCESS/FAILURE based on the modem result code
+     * @param - oprtMode operating mode value
+     */
+    void onECallOperatingModeChange(int slotId, in Token token, in Status status, int oprtMode);
 }

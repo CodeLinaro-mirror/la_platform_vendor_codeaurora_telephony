@@ -290,4 +290,23 @@ public class ExtPhoneCallbackBase extends IExtPhoneCallback.Stub {
     public void onSimPersoUnlockStatusChange(int slotId, QtiPersoUnlockStatus persoUnlockStatus)
             throws RemoteException {
     }
+
+    @Override
+    public void onSetECallOperatingModeResponse(int slotId, Token token, Status status, int errorCode ) throws
+            RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onSetECallOperatingModeResponse: slotId = " + slotId + " token = " + token +
+                " status" + status + " errorCode = " + errorCode);
+    }
+    @Override
+    public void onGetECallOperatingModeResponse(int slotId, Token token, Status status, int errorCode, int oprtMode)
+            throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onGetECallOperatingModeResponse: slotId = " + slotId + " token = " + token +
+                " status" + status + " oprtMode = " + oprtMode + " errorCode = " + errorCode);
+    }
+    @Override
+    public void onECallOperatingModeChange(int slotId, Token token, Status status, int oprtMode) throws
+            RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onECallOperatingModeChange: slotId = " + slotId + " token = " + token +
+                " status" + status + " oprtMode = " + oprtMode);
+    }
 }
