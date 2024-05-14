@@ -28,7 +28,7 @@
  */
 
 /*
- * Changes from Qualcomm Innovation Center are provided under the following license:
+ * Changes from Qualcomm Innovation Center, Inc. are provided under the following license:
  *
  * Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause-Clear
@@ -55,6 +55,7 @@ import com.qti.extphone.SmsResult;
 import com.qti.extphone.Status;
 import com.qti.extphone.Token;
 import com.qti.extphone.UpperLayerIndInfo;
+import com.qti.extphone.ECallLocationInfo;
 import java.util.List;
 
 interface IExtPhoneCallback {
@@ -446,4 +447,15 @@ interface IExtPhoneCallback {
      * @param - msdDataResult to get the state of MSD info
      */
     void onSetECallConfigResponse(int slotId, in Token token, in Status status, int errorCode, int msdDataResult);
+
+    /**
+     * Response to UpdateECallLocationInfo
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in UpdateECallLocationInfo
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     */
+    void onUpdateECallLocationInfoResponse(int slotId, in Token token, in Status status, int errorCode);
+
 }

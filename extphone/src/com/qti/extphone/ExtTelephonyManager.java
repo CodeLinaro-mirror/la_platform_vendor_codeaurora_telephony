@@ -28,7 +28,7 @@
  */
 
 /*
- * Changes from Qualcomm Innovation Center are provided under the following license:
+ * Changes from Qualcomm Innovation Center, Inc. are provided under the following license:
  *
  * Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause-Clear
@@ -50,6 +50,7 @@ import android.telephony.NetworkScanRequest;
 import android.util.Log;
 
 import com.qti.extphone.MsimPreference;
+import com.qti.extphone.ECallLocationInfo;
 
 import java.lang.Integer;
 import java.util.ArrayList;
@@ -1268,6 +1269,21 @@ public class ExtTelephonyManager {
             token = mExtTelephonyService.setECallConfig(slot, msdData, client);
         } catch (RemoteException e) {
             Log.e(LOG_TAG, "SetECallConfig, remote exception", e);
+        }
+        return token;
+    }
+
+    public Token updateECallLocationInfo(int slot, ECallLocationInfo locInfo, Client client) {
+        Token token = null;
+        if(!isServiceConnected()){
+            Log.e(LOG_TAG, "updateECallLocationInfo service not connected!");
+            return token;
+        }
+        try {
+            Log.e(LOG_TAG, "updateECallLocationInfo locInfo " + locInfo);
+            token = mExtTelephonyService.updateECallLocationInfo(slot, locInfo, client);
+        } catch (RemoteException e){
+            Log.e(LOG_TAG, "updateECallLocationInfo, remote exception", e);
         }
         return token;
     }
