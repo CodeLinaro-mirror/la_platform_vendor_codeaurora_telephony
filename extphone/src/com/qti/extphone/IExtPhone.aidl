@@ -649,4 +649,16 @@ interface IExtPhone {
     * Response function is IExtPhoneCallback#onGetECallOperatingModeResponse().
     */
     Token getECallOperatingMode(int slotId, in Client client);
+
+    /**
+    * Set ECall Config - MSD
+    * @param - slotId slot ID
+    * @param - msdData Msd Data
+    * @param client - Client registered with package name to receive callbacks.
+    * @return - Integer Token can be used to compare with the response, null Token value
+    *        can be returned if request cannot be processed.
+    *
+    * Response function is IExtPhoneCallback#onSetECallConfigResponse.
+    */
+    Token setECallConfig(int slotId, String msdData, in Client client);
 }

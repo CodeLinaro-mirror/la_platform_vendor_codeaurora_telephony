@@ -81,6 +81,7 @@ public class ExtPhoneCallbackListener {
     public static final int EVENT_ECALL_SET_OPRT_MODE = 43;
     public static final int EVENT_ECALL_GET_OPRT_MODE = 44;
     public static final int EVENT_ECALL_OPRT_MODE_CHANGE = 45;
+    public static final int EVENT_ECALL_SET_VOICE_CONFIG = 46;
 
     private Handler mHandler;
     IExtPhoneCallback mCallback = new IExtPhoneCallbackStub(this);
@@ -567,6 +568,16 @@ public class ExtPhoneCallbackListener {
                             Log.e(TAG, "EVENT_ON_ECALL_OPRT_CHANGE : Exception = " + e);
                         }
                         break;
+                    case EVENT_ECALL_SET_VOICE_CONFIG:
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onSetECallConfigResponse(result.mSlotId, result.mToken,
+                                    result.mStatus, result.mError, (int)result.mData);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_SET_VOICE_CONFIG : Exception = " + e);
+                        }
+                        break;
 
                     default :
                         Log.d(TAG, "default : " + msg.what);
@@ -827,6 +838,12 @@ public class ExtPhoneCallbackListener {
             throws RemoteException {
         Log.d(TAG, "UNIMPLEMENTED: onECallOperatingModeChange: slotId = " + slotId + " token = " + token +
                 " status" + status + " oprtMode " + oprtMode);
+    }
+
+    public void onSetECallConfigResponse(int slotId, Token token ,Status status, int errorCode, int msdDataResult) throws
+            RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onSetECallConfigResponse: slotId = " + slotId + " token = " + token +
+                " status" + status + " errorCode = " + errorCode + " msdDataResult: "+msdDataResult);
     }
 
     private static class IExtPhoneCallbackStub extends IExtPhoneCallback.Stub {
@@ -1128,6 +1145,12 @@ public class ExtPhoneCallbackListener {
         public void onECallOperatingModeChange(int slotId, Token token, Status status, int oprtMode) throws
                 RemoteException {
             send(EVENT_ECALL_OPRT_MODE_CHANGE, 0, 0, new Result(slotId, token, status, 0, oprtMode));
+        }
+
+        @Override
+        public void onSetECallConfigResponse(int slotId, Token token, Status status, int errorCode,
+                int msdDataResult) throws RemoteException {
+            send(EVENT_ECALL_SET_VOICE_CONFIG, 0, 0, new Result(slotId, token, status, errorCode, msdDataResult));
         }
 
         class Result {

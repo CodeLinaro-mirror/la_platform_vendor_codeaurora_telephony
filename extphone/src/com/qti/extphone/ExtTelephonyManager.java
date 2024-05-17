@@ -1257,6 +1257,21 @@ public class ExtTelephonyManager {
         return token;
     }
 
+    public Token setECallConfig(int slot, String msdData, Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, "SetECallConfig service not connected!");
+            return token;
+        }
+        try {
+            Log.e(LOG_TAG, "SetECallConfig  + msdData " + msdData);
+            token = mExtTelephonyService.setECallConfig(slot, msdData, client);
+        } catch (RemoteException e) {
+            Log.e(LOG_TAG, "SetECallConfig, remote exception", e);
+        }
+        return token;
+    }
+
     private void log(String str) {
         if (DBG) {
             Log.d(LOG_TAG, str);

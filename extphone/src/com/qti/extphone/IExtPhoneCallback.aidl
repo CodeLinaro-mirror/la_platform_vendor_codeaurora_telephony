@@ -410,7 +410,7 @@ interface IExtPhoneCallback {
      *
      * @param - slotId on which the persoSubState changed
      * @param - token is the same token which is received in SetECallOperatingMode
-     * @param status SUCCESS/FAILURE based on the modem result code
+     * @param - status SUCCESS/FAILURE based on the modem result code
      * @param - errorCode
      */
     void onSetECallOperatingModeResponse(int slotId, in Token token, in Status status, int errorCode);
@@ -420,7 +420,7 @@ interface IExtPhoneCallback {
      *
      * @param - slotId on which the persoSubState changed
      * @param - token is the same token which is received in GetECallOperatingMode
-     * @param status SUCCESS/FAILURE based on the modem result code
+     * @param - status SUCCESS/FAILURE based on the modem result code
      * @param - errorCode
      * @param - oprtMode operating mode value
      */
@@ -431,8 +431,19 @@ interface IExtPhoneCallback {
      *
      * @param - slotId on which the persoSubState changed
      * @param - token is the same token which is received in onECallOperatingModeChange
-     * @param status SUCCESS/FAILURE based on the modem result code
+     * @param - status SUCCESS/FAILURE based on the modem result code
      * @param - oprtMode operating mode value
      */
     void onECallOperatingModeChange(int slotId, in Token token, in Status status, int oprtMode);
+
+    /**
+     * Response to SetECallConfig
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in SetECallConfig
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     * @param - msdDataResult to get the state of MSD info
+     */
+    void onSetECallConfigResponse(int slotId, in Token token, in Status status, int errorCode, int msdDataResult);
 }

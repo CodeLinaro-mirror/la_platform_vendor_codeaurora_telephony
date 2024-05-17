@@ -309,4 +309,10 @@ public class ExtPhoneCallbackBase extends IExtPhoneCallback.Stub {
         Log.d(TAG, "UNIMPLEMENTED: onECallOperatingModeChange: slotId = " + slotId + " token = " + token +
                 " status" + status + " oprtMode = " + oprtMode);
     }
+
+    @Override
+    public void onSetECallConfigResponse(int slotId, Token token, Status status, int errorCode,
+            int msdDataResult) throws RemoteException {
+    }
+
 }
