@@ -83,6 +83,8 @@ public class ExtPhoneCallbackListener {
     public static final int EVENT_ECALL_OPRT_MODE_CHANGE = 45;
     public static final int EVENT_ECALL_SET_VOICE_CONFIG = 46;
     public static final int EVENT_ECALL_UPDATE_LOCATION_INFO = 47;
+    public static final int EVENT_ECALL_STATUS_CHANGE = 48;
+    public static final int EVENT_ECALL_MSD_REQUEST = 49;
 
     private Handler mHandler;
     IExtPhoneCallback mCallback = new IExtPhoneCallbackStub(this);
@@ -590,6 +592,28 @@ public class ExtPhoneCallbackListener {
                         }
                         break;
 
+                    case EVENT_ECALL_STATUS_CHANGE:
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onECallStatusChange(result.mSlotId, result.mToken,
+                                    result.mStatus, (int) result.mData);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_STATUS_CHANGE : Exception = " + e);
+                        }
+                        break;
+
+                    case EVENT_ECALL_MSD_REQUEST:
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onECallMSDRequest(result.mSlotId, result.mToken,
+                                    result.mStatus);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_MSD_REQUEST : Exception = " + e);
+                        }
+                        break;
+
                     default :
                         Log.d(TAG, "default : " + msg.what);
                 }
@@ -861,6 +885,18 @@ public class ExtPhoneCallbackListener {
             RemoteException {
         Log.d(TAG, "UNIMPLEMENTED: onUpdateECallLocationInfoResponse: slotId = " + slotId + " token = " + token +
                 " status" + status + " errorCode = " + errorCode);
+    }
+
+    public void onECallStatusChange(int slotId, Token token ,Status status, int msdTransmissionStatus)
+            throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onECallStatusChange: slotId = " + slotId + " token = " + token +
+                " status" + status + " msdTransmissionStatus " + msdTransmissionStatus);
+    }
+
+    public void onECallMSDRequest(int slotId, Token token ,Status status)
+            throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onECallMSDRequest: slotId = " + slotId + " token = " + token +
+                " status" + status );
     }
 
     private static class IExtPhoneCallbackStub extends IExtPhoneCallback.Stub {
@@ -1174,6 +1210,18 @@ public class ExtPhoneCallbackListener {
         public void onUpdateECallLocationInfoResponse(int slotId, Token token, Status status, int errorCode)
                 throws RemoteException {
             send(EVENT_ECALL_UPDATE_LOCATION_INFO, 0, 0, new Result(slotId, token, status, errorCode, null));
+        }
+
+        @Override
+        public void onECallStatusChange(int slotId, Token token, Status status, int msdTransmissionStatus) throws
+                RemoteException {
+            send(EVENT_ECALL_STATUS_CHANGE, 0, 0, new Result(slotId, token, status, 0, msdTransmissionStatus));
+        }
+
+        @Override
+        public void onECallMSDRequest(int slotId, Token token, Status status) throws
+                RemoteException {
+            send(EVENT_ECALL_MSD_REQUEST, 0, 0, new Result(slotId, token, status, 0, 0));
         }
 
         class Result {

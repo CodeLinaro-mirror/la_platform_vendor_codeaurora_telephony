@@ -297,12 +297,14 @@ public class ExtPhoneCallbackBase extends IExtPhoneCallback.Stub {
         Log.d(TAG, "UNIMPLEMENTED: onSetECallOperatingModeResponse: slotId = " + slotId + " token = " + token +
                 " status" + status + " errorCode = " + errorCode);
     }
+
     @Override
     public void onGetECallOperatingModeResponse(int slotId, Token token, Status status, int errorCode, int oprtMode)
             throws RemoteException {
         Log.d(TAG, "UNIMPLEMENTED: onGetECallOperatingModeResponse: slotId = " + slotId + " token = " + token +
                 " status" + status + " oprtMode = " + oprtMode + " errorCode = " + errorCode);
     }
+
     @Override
     public void onECallOperatingModeChange(int slotId, Token token, Status status, int oprtMode) throws
             RemoteException {
@@ -320,4 +322,17 @@ public class ExtPhoneCallbackBase extends IExtPhoneCallback.Stub {
             throws RemoteException {
     }
 
+    @Override
+    public void onECallStatusChange(int slotId, Token token, Status status, int msdTransmissionStatus) throws
+            RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onECallStatusChange: slotId = " + slotId + " token = " + token +
+                " status" + status + " msdTransmissionStatus = " + msdTransmissionStatus);
+    }
+
+    @Override
+    public void onECallMSDRequest(int slotId, Token token, Status status) throws
+            RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onECallMSDRequest: slotId = " + slotId + " token = " + token +
+                " status" + status );
+    }
 }

@@ -430,8 +430,8 @@ interface IExtPhoneCallback {
     /**
      * Indication sent when operation mode is changed
      *
-     * @param - slotId on which the persoSubState changed
-     * @param - token is the same token which is received in onECallOperatingModeChange
+     * @param - slotId on which the persoSubState changed.
+     * @param - token is set to UNSOL for Indications.
      * @param - status SUCCESS/FAILURE based on the modem result code
      * @param - oprtMode operating mode value
      */
@@ -458,4 +458,22 @@ interface IExtPhoneCallback {
      */
     void onUpdateECallLocationInfoResponse(int slotId, in Token token, in Status status, int errorCode);
 
+    /**
+     * Indication sent when ecall status change needs to be notified
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is set to UNSOL for Indication
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - msdTransmissionStatus to get the MSD transmission status
+     */
+    void onECallStatusChange(int slotId, in Token token, in Status status, int msdTransmissionStatus);
+
+    /**
+     * Indication sent when MSD is requested
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is set to UNSOL for Indication
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     */
+    void onECallMSDRequest(int slotId, in Token token, in Status status);
 }
