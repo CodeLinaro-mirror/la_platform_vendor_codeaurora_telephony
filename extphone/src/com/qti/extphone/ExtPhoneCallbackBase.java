@@ -53,6 +53,7 @@ import com.qti.extphone.Status;
 import com.qti.extphone.Token;
 import com.qti.extphone.UpperLayerIndInfo;
 import com.qti.extphone.HlapTimerStatusResponse;
+import com.qti.extphone.ECallConfig;
 import java.util.List;
 
 public class ExtPhoneCallbackBase extends IExtPhoneCallback.Stub {
@@ -367,4 +368,18 @@ public class ExtPhoneCallbackBase extends IExtPhoneCallback.Stub {
                   hlapTimerStatusResponse.toString());
     }
 
+    @Override
+    public void onSetECallEfsVoiceConfigResponse(int slotId, Token token, Status status,
+             int errorCode) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onSetECallEfsVoiceConfigResponse slotId: " + slotId + " token: "
+                 + token + " status" + status + " errorCode = " + errorCode);
+    }
+
+    @Override
+    public void onGetECallEfsVoiceConfigResponse(int slotId, Token token, Status status,
+             int errorCode, ECallConfig ecallConfig) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onGetECallEfsVoiceConfigResponse: slotId = " + slotId +
+                 " token = " + token + " status" + status + " errorCode = " + errorCode +
+                 "  ECallConfig = " + ecallConfig.toString() );
+    }
 }

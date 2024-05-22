@@ -28,6 +28,7 @@ import com.qti.extphone.Status;
 import com.qti.extphone.Token;
 import com.qti.extphone.UpperLayerIndInfo;
 import com.qti.extphone.HlapTimerStatusResponse;
+import com.qti.extphone.ECallConfig;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
@@ -90,6 +91,8 @@ public class ExtPhoneCallbackListener {
     public static final int EVENT_ECALL_GET_T10_TIMER = 51;
     public static final int EVENT_ECALL_GET_HLAP_TIMER_STATUS = 52;
     public static final int EVENT_ECALL_HLAP_TIMER_STATUS_CHANGE = 53;
+    public static final int EVENT_ECALL_SET_EFS_VOICE_CONFIG= 54;
+    public static final int EVENT_ECALL_GET_EFS_VOICE_CONFIG = 55;
 
     private Handler mHandler;
     IExtPhoneCallback mCallback = new IExtPhoneCallbackStub(this);
@@ -659,6 +662,28 @@ public class ExtPhoneCallbackListener {
                             Log.e(TAG, "EVENT_ECALL_HLAP_TIMER_STATUS_CHANGE  : Exception = " + e);
                         }
                         break;
+                    case EVENT_ECALL_SET_EFS_VOICE_CONFIG :
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onSetECallEfsVoiceConfigResponse(
+                                    result.mSlotId, result.mToken,
+                                    result.mStatus, (int) result.mData);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_SET_EFS_VOICE_CONFIG : Exception = " + e);
+                        }
+                        break;
+                    case EVENT_ECALL_GET_EFS_VOICE_CONFIG :
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onGetECallEfsVoiceConfigResponse(
+                                    result.mSlotId, result.mToken, result.mStatus,
+                                    result.mError, (ECallConfig) result.mData);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_GET_EFS_VOICE_CONFIG : Exception = " + e);
+                        }
+                        break;
 
                     default :
                         Log.d(TAG, "default : " + msg.what);
@@ -967,6 +992,19 @@ public class ExtPhoneCallbackListener {
             throws RemoteException {
         Log.d(TAG, "UNIMPLEMENTED: onECallHlapTimerStatusChange: slotId = " + slotId + " token = " + token +
                 " status" + status + " hlapTimerStatusResponse " + hlapTimerStatusResponse.toString());
+    }
+
+    public void onSetECallEfsVoiceConfigResponse(int slotId, Token token, Status status,
+             int errorCode) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onSetECallEfsVoiceConfigResponse: slotId: " + slotId + " token: "
+                 + token + " status" + status + " errorCode = " + errorCode);
+    }
+
+    public void onGetECallEfsVoiceConfigResponse(int slotId, Token token, Status status,
+             int errorCode, ECallConfig ecallConfig) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onGetECallEfsVoiceConfigResponse: slotId: " + slotId + " token: "
+                + token + " status " + status + " errorCode = " + errorCode +
+                " ecallConfig " + ecallConfig);
     }
 
     private static class IExtPhoneCallbackStub extends IExtPhoneCallback.Stub {
@@ -1318,6 +1356,20 @@ public class ExtPhoneCallbackListener {
                 hlapTimerStatusResponse) throws RemoteException {
             send(EVENT_ECALL_HLAP_TIMER_STATUS_CHANGE , 0, 0, new Result(slotId, token, status,
                 0, hlapTimerStatusResponse));
+        }
+
+        @Override
+        public void onSetECallEfsVoiceConfigResponse(int slotId, Token token, Status status,
+                 int errorCode) throws RemoteException {
+            send(EVENT_ECALL_SET_EFS_VOICE_CONFIG , 0, 0, new Result(slotId, token, status,
+                errorCode, 0));
+        }
+
+        @Override
+        public void onGetECallEfsVoiceConfigResponse(int slotId, Token token, Status status,
+                 int errorCode, ECallConfig ecallConfig) throws RemoteException {
+            send(EVENT_ECALL_GET_EFS_VOICE_CONFIG , 0, 0, new Result(slotId, token, status,
+                errorCode, ecallConfig));
         }
 
         class Result {

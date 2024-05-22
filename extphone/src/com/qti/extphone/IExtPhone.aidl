@@ -48,6 +48,7 @@ import com.qti.extphone.QtiImeiInfo;
 import com.qti.extphone.QtiPersoUnlockStatus;
 import com.qti.extphone.QtiSetNetworkSelectionMode;
 import com.qti.extphone.QtiSimType;
+import com.qti.extphone.ECallConfig;
 import com.qti.extphone.Token;
 import com.qti.extphone.ECallLocationInfo;
 
@@ -700,4 +701,23 @@ interface IExtPhone {
     * Response function is IExtPhoneCallback#onGetECallHlapTimerStatusResponse
     */
     Token getECallHlapTimerStatus(int slotId, in Client client);
+
+    /**
+    * Set ECall EFS Voice Config values
+    * @param - slotId slot ID
+    * @param - ECallConfig containing all parameters for EFS config
+    * @param client - Client registered with package name to receive callbacks.
+    *
+    * Response function is IExtPhoneCallback#onSetECallEfsVoiceConfigResponse
+    */
+    Token setECallEfsVoiceConfig(int slotId, in ECallConfig ecallConfig, in Client client);
+
+    /**
+    * Get ECall EFS Voice Config values
+    * @param - slotId slot ID
+    * @param client - Client registered with package name to receive callbacks.
+    *
+    * Response function is IExtPhoneCallback#onGetECallEfsVoiceConfigResponse
+    */
+    Token getECallEfsVoiceConfig(int slotId, in Client client);
 }

@@ -57,6 +57,8 @@ import com.qti.extphone.Token;
 import com.qti.extphone.UpperLayerIndInfo;
 import com.qti.extphone.ECallLocationInfo;
 import com.qti.extphone.HlapTimerStatusResponse;
+import com.qti.extphone.ECallConfig;
+
 import java.util.List;
 
 interface IExtPhoneCallback {
@@ -521,4 +523,27 @@ interface IExtPhoneCallback {
      */
     void onECallHlapTimerStatusChange(int slotId, in Token token, in Status status,
             in HlapTimerStatusResponse hlapTimerStatusResponse);
+
+    /**
+     * Response to SetECallEfsVoiceConfig
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in SetECallEfsVoiceConfig
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     */
+    void onSetECallEfsVoiceConfigResponse(int slotId, in Token token, in Status status,
+             int errorCode);
+
+    /**
+     * Response to GetECallEfsVoiceConfig
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in GetECallEfsVoiceConfig
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     * @param - ECallConfig contains the voice config values fetched
+     */
+    void onGetECallEfsVoiceConfigResponse(int slotId, in Token token, in Status status,
+             int errorCode, in ECallConfig ecallConfig);
 }

@@ -50,6 +50,7 @@ import android.telephony.NetworkScanRequest;
 import android.util.Log;
 
 import com.qti.extphone.MsimPreference;
+import com.qti.extphone.ECallConfig;
 import com.qti.extphone.ECallLocationInfo;
 
 import java.lang.Integer;
@@ -1275,14 +1276,14 @@ public class ExtTelephonyManager {
 
     public Token updateECallLocationInfo(int slot, ECallLocationInfo locInfo, Client client) {
         Token token = null;
-        if(!isServiceConnected()){
+        if (!isServiceConnected()) {
             Log.e(LOG_TAG, "updateECallLocationInfo service not connected!");
             return token;
         }
         try {
             Log.e(LOG_TAG, "updateECallLocationInfo locInfo " + locInfo);
             token = mExtTelephonyService.updateECallLocationInfo(slot, locInfo, client);
-        } catch (RemoteException e){
+        } catch (RemoteException e) {
             Log.e(LOG_TAG, "updateECallLocationInfo, remote exception", e);
         }
         return token;
@@ -1290,13 +1291,13 @@ public class ExtTelephonyManager {
 
     public Token setECallT10Timer(int slot, int t10Timer, Client client) {
         Token token = null;
-        if(!isServiceConnected()){
+        if (!isServiceConnected()) {
             Log.e(LOG_TAG, " service not connected!");
             return token;
         }
         try {
             token = mExtTelephonyService.setECallT10Timer(slot, t10Timer, client);
-        } catch (RemoteException e){
+        } catch (RemoteException e) {
             Log.e(LOG_TAG, "setECallT10Timer, remote exception", e);
         }
         return token;
@@ -1326,6 +1327,34 @@ public class ExtTelephonyManager {
             token = mExtTelephonyService.getECallHlapTimerStatus(slot, client);
         } catch (RemoteException e) {
             Log.e(LOG_TAG, "getECallHlapTimerStatus, remote exception", e);
+        }
+        return token;
+    }
+
+    public Token setECallEfsVoiceConfig(int slot, ECallConfig ecallConfig, Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, " service not connected!");
+            return token;
+        }
+        try {
+            token = mExtTelephonyService.setECallEfsVoiceConfig(slot, ecallConfig, client);
+        } catch (RemoteException e) {
+            Log.e(LOG_TAG, "setECallEfsVoiceConfig, remote exception", e);
+        }
+        return token;
+    }
+
+    public Token getECallEfsVoiceConfig(int slot, Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, "service not connected!");
+            return token;
+        }
+        try {
+            token = mExtTelephonyService.getECallEfsVoiceConfig(slot, client);
+        } catch (RemoteException e) {
+            Log.e(LOG_TAG, "getECallEfsVoiceConfig, remote exception", e);
         }
         return token;
     }
