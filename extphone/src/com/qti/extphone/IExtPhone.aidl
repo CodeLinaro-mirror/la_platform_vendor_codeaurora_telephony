@@ -28,7 +28,7 @@
  */
 
 /*
- * Changes from Qualcomm Innovation Center are provided under the following license:
+ * Changes from Qualcomm Innovation Center, Inc. are provided under the following license:
  *
  * Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause-Clear
@@ -49,6 +49,7 @@ import com.qti.extphone.QtiPersoUnlockStatus;
 import com.qti.extphone.QtiSetNetworkSelectionMode;
 import com.qti.extphone.QtiSimType;
 import com.qti.extphone.Token;
+import com.qti.extphone.ECallLocationInfo;
 
 interface IExtPhone {
 
@@ -661,4 +662,14 @@ interface IExtPhone {
     * Response function is IExtPhoneCallback#onSetECallConfigResponse.
     */
     Token setECallConfig(int slotId, String msdData, in Client client);
+
+    /**
+    * Update location information for ECall MSD
+    * @param - slotId slot ID
+    * @param - ECallLocationInfo containing all location information.
+    * @param client - Client registered with package name to receive callbacks.
+    *
+    * Response function is IExtPhoneCallback#onUpdateECallLocationInfoResponse
+    */
+    Token updateECallLocationInfo(int slotId, in ECallLocationInfo locInfo, in Client client);
 }
