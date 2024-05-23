@@ -672,4 +672,32 @@ interface IExtPhone {
     * Response function is IExtPhoneCallback#onUpdateECallLocationInfoResponse
     */
     Token updateECallLocationInfo(int slotId, in ECallLocationInfo locInfo, in Client client);
+
+    /**
+    * Set ECall T-10 timer value
+    * @param - slotId slot ID
+    * @param - t10Timer	T-10 timer value
+    * @param client - Client registered with package name to receive callbacks.
+    *
+    * Response function is IExtPhoneCallback#onSetECallT10TimerResponse
+    */
+    Token setECallT10Timer(int slotId, int t10Timer, in Client client);
+
+    /**
+    * Get ECall T-10 timer value
+    * @param - slotId slot ID
+    * @param client - Client registered with package name to receive callbacks.
+    *
+    * Response function is IExtPhoneCallback#onGetECallT10TimerResponse
+    */
+    Token getECallT10Timer(int slotId, in Client client);
+
+    /**
+    * Get ECall HLAP timer status
+    * @param - slotId slot ID
+    * @param client - Client registered with package name to receive callbacks.
+    *
+    * Response function is IExtPhoneCallback#onGetECallHlapTimerStatusResponse
+    */
+    Token getECallHlapTimerStatus(int slotId, in Client client);
 }

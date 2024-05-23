@@ -52,6 +52,7 @@ import com.qti.extphone.SignalStrength;
 import com.qti.extphone.Status;
 import com.qti.extphone.Token;
 import com.qti.extphone.UpperLayerIndInfo;
+import com.qti.extphone.HlapTimerStatusResponse;
 import java.util.List;
 
 public class ExtPhoneCallbackBase extends IExtPhoneCallback.Stub {
@@ -335,4 +336,35 @@ public class ExtPhoneCallbackBase extends IExtPhoneCallback.Stub {
         Log.d(TAG, "UNIMPLEMENTED: onECallMSDRequest: slotId = " + slotId + " token = " + token +
                 " status" + status );
     }
+
+    @Override
+    public void onSetECallT10TimerResponse(int slotId, Token token, Status status, int errorCode )
+            throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onSetECallT10TimerResponse: slotId = " + slotId + " token: " +
+                 token + " status: " + status + " errorCode: " + errorCode);
+    }
+
+    @Override
+    public void onGetECallT10TimerResponse(int slotId, Token token, Status status, int errorCode,
+             int t10Timer) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onGetECallT10TimerResponse: slotId: " + slotId + " token: " +
+             token + " status: " + status + " t10Timer: " + t10Timer + " errorCode: " + errorCode);
+    }
+
+    @Override
+    public void onGetECallHlapTimerStatusResponse(int slotId, Token token, Status status,
+            int errorCode, HlapTimerStatusResponse hlapTimerStatusResponse) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onGetECallHlapTimerStatusResponse: slotId: " + slotId + " token: "
+                  + token + " status" + status + " hlapTimerStatusResponse: " +
+                  hlapTimerStatusResponse.toString() + " errorCode: " + errorCode);
+    }
+
+    @Override
+    public void onECallHlapTimerStatusChange(int slotId, Token token, Status status,
+            HlapTimerStatusResponse hlapTimerStatusResponse) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onECallHlapTimerStatusChange: slotId: " + slotId + " token: " +
+                  token + " status: " + status + " hlapTimerStatusResponse: " +
+                  hlapTimerStatusResponse.toString());
+    }
+
 }

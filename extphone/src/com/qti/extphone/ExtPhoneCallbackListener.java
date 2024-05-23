@@ -27,6 +27,7 @@ import com.qti.extphone.SignalStrength;
 import com.qti.extphone.Status;
 import com.qti.extphone.Token;
 import com.qti.extphone.UpperLayerIndInfo;
+import com.qti.extphone.HlapTimerStatusResponse;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
@@ -85,6 +86,10 @@ public class ExtPhoneCallbackListener {
     public static final int EVENT_ECALL_UPDATE_LOCATION_INFO = 47;
     public static final int EVENT_ECALL_STATUS_CHANGE = 48;
     public static final int EVENT_ECALL_MSD_REQUEST = 49;
+    public static final int EVENT_ECALL_SET_T10_TIMER = 50;
+    public static final int EVENT_ECALL_GET_T10_TIMER = 51;
+    public static final int EVENT_ECALL_GET_HLAP_TIMER_STATUS = 52;
+    public static final int EVENT_ECALL_HLAP_TIMER_STATUS_CHANGE = 53;
 
     private Handler mHandler;
     IExtPhoneCallback mCallback = new IExtPhoneCallbackStub(this);
@@ -613,6 +618,47 @@ public class ExtPhoneCallbackListener {
                             Log.e(TAG, "EVENT_ECALL_MSD_REQUEST : Exception = " + e);
                         }
                         break;
+                    case EVENT_ECALL_SET_T10_TIMER :
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onSetECallT10TimerResponse(result.mSlotId, result.mToken,
+                                    result.mStatus, (int) result.mData);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_SET_T10_TIMER  : Exception = " + e);
+                        }
+                        break;
+                    case EVENT_ECALL_GET_T10_TIMER :
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onGetECallT10TimerResponse(result.mSlotId, result.mToken,
+                                    result.mStatus, result.mError, (int) result.mData);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_GET_T10_TIMER  : Exception = " + e);
+                        }
+                        break;
+                    case EVENT_ECALL_GET_HLAP_TIMER_STATUS :
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onGetECallHlapTimerStatusResponse(result.mSlotId, result.mToken,
+                                    result.mStatus, result.mError, (HlapTimerStatusResponse) result.mData);
+                        } catch (RemoteException e) {
+                            Log.e(TAG,
+                                    "EVENT_ECALL_GET_HLAP_TIMER_STATUS  : Exception = " + e);
+                        }
+                        break;
+                    case EVENT_ECALL_HLAP_TIMER_STATUS_CHANGE :
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onECallHlapTimerStatusChange(result.mSlotId, result.mToken,
+                                    result.mStatus, (HlapTimerStatusResponse) result.mData);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_HLAP_TIMER_STATUS_CHANGE  : Exception = " + e);
+                        }
+                        break;
 
                     default :
                         Log.d(TAG, "default : " + msg.what);
@@ -897,6 +943,30 @@ public class ExtPhoneCallbackListener {
             throws RemoteException {
         Log.d(TAG, "UNIMPLEMENTED: onECallMSDRequest: slotId = " + slotId + " token = " + token +
                 " status" + status );
+    }
+
+    public void onSetECallT10TimerResponse(int slotId, Token token, Status status, int errorCode) throws
+            RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onSetECallT10TimerResponse: slotId = " + slotId + " token = " + token +
+                " status" + status + " errorCode = " + errorCode);
+    }
+
+    public void onGetECallT10TimerResponse(int slotId, Token token ,Status status, int errorCode, int t10Timer)
+            throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onGetECallT10TimerResponse: slotId = " + slotId + " token = " + token +
+                " status" + status + " errorCode = " + errorCode +" t10Timer " + t10Timer);
+    }
+
+    public void onGetECallHlapTimerStatusResponse(int slotId, Token token ,Status status, int errorCode, HlapTimerStatusResponse hlapTimerStatusResponse)
+            throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onGetECallHlapTimerStatusResponse: slotId = " + slotId + " token = " + token +
+                " status" + status + " errorCode = " + errorCode +" hlapTimerStatusResponse " + hlapTimerStatusResponse.toString());
+    }
+
+    public void onECallHlapTimerStatusChange(int slotId, Token token ,Status status, HlapTimerStatusResponse hlapTimerStatusResponse)
+            throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onECallHlapTimerStatusChange: slotId = " + slotId + " token = " + token +
+                " status" + status + " hlapTimerStatusResponse " + hlapTimerStatusResponse.toString());
     }
 
     private static class IExtPhoneCallbackStub extends IExtPhoneCallback.Stub {
@@ -1222,6 +1292,32 @@ public class ExtPhoneCallbackListener {
         public void onECallMSDRequest(int slotId, Token token, Status status) throws
                 RemoteException {
             send(EVENT_ECALL_MSD_REQUEST, 0, 0, new Result(slotId, token, status, 0, 0));
+        }
+
+        @Override
+        public void onSetECallT10TimerResponse(int slotId, Token token, Status status, int errorCode) throws
+                RemoteException {
+            send(EVENT_ECALL_SET_T10_TIMER , 0, 0, new Result(slotId, token, status, errorCode, 0));
+        }
+
+        @Override
+        public void onGetECallT10TimerResponse(int slotId, Token token, Status status,int errorCode,
+                int t10Timer) throws RemoteException {
+            send(EVENT_ECALL_GET_T10_TIMER , 0, 0, new Result(slotId, token, status, errorCode, t10Timer));
+        }
+
+        @Override
+        public void onGetECallHlapTimerStatusResponse(int slotId, Token token, Status status,int errorCode,
+                HlapTimerStatusResponse hlapTimerStatusResponse) throws RemoteException {
+            send(EVENT_ECALL_GET_HLAP_TIMER_STATUS , 0, 0, new Result(slotId, token, status,
+                errorCode, hlapTimerStatusResponse));
+        }
+
+        @Override
+        public void onECallHlapTimerStatusChange(int slotId, Token token, Status status, HlapTimerStatusResponse
+                hlapTimerStatusResponse) throws RemoteException {
+            send(EVENT_ECALL_HLAP_TIMER_STATUS_CHANGE , 0, 0, new Result(slotId, token, status,
+                0, hlapTimerStatusResponse));
         }
 
         class Result {

@@ -56,6 +56,7 @@ import com.qti.extphone.Status;
 import com.qti.extphone.Token;
 import com.qti.extphone.UpperLayerIndInfo;
 import com.qti.extphone.ECallLocationInfo;
+import com.qti.extphone.HlapTimerStatusResponse;
 import java.util.List;
 
 interface IExtPhoneCallback {
@@ -476,4 +477,48 @@ interface IExtPhoneCallback {
      * @param - status SUCCESS/FAILURE based on the modem result code
      */
     void onECallMSDRequest(int slotId, in Token token, in Status status);
+
+    /**
+     * Response to SetECallT10Timer
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in SetECallT10Timer
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     */
+    void onSetECallT10TimerResponse(int slotId, in Token token, in Status status, int errorCode);
+
+    /**
+     * Response to GetECallT10Timer
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in GetECallT10Timer
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     * @param - t10Timer value
+     */
+    void onGetECallT10TimerResponse(int slotId, in Token token, in Status status, int errorCode, int t10Timer);
+
+    /**
+     * Response to GetECallHlapTimerStatus
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in GetECallHlapTimerStatus
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     * @param - HlapTimerStatusResponse will fetch latest timer status
+     */
+    void onGetECallHlapTimerStatusResponse(int slotId, in Token token, in Status status, int errorCode,
+            in HlapTimerStatusResponse hlapTimerStatusResponse);
+
+    /**
+     * Indication sent when hlap timer status has changed
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is set to UNSOL for Indication
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - HlapTimerStatusResponse will fetch latest timer status
+     */
+    void onECallHlapTimerStatusChange(int slotId, in Token token, in Status status,
+            in HlapTimerStatusResponse hlapTimerStatusResponse);
 }

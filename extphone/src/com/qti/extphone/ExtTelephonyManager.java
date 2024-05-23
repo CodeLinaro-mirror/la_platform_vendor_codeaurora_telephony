@@ -1288,6 +1288,48 @@ public class ExtTelephonyManager {
         return token;
     }
 
+    public Token setECallT10Timer(int slot, int t10Timer, Client client) {
+        Token token = null;
+        if(!isServiceConnected()){
+            Log.e(LOG_TAG, " service not connected!");
+            return token;
+        }
+        try {
+            token = mExtTelephonyService.setECallT10Timer(slot, t10Timer, client);
+        } catch (RemoteException e){
+            Log.e(LOG_TAG, "setECallT10Timer, remote exception", e);
+        }
+        return token;
+    }
+
+    public Token getECallT10Timer(int slot, Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, "service not connected!");
+            return token;
+        }
+        try {
+            token = mExtTelephonyService.getECallT10Timer(slot, client);
+        } catch (RemoteException e) {
+            Log.e(LOG_TAG, "getECallT10Timer, remote exception", e);
+        }
+        return token;
+    }
+
+    public Token getECallHlapTimerStatus(int slot, Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, "service not connected!");
+            return token;
+        }
+        try {
+            token = mExtTelephonyService.getECallHlapTimerStatus(slot, client);
+        } catch (RemoteException e) {
+            Log.e(LOG_TAG, "getECallHlapTimerStatus, remote exception", e);
+        }
+        return token;
+    }
+
     private void log(String str) {
         if (DBG) {
             Log.d(LOG_TAG, str);
