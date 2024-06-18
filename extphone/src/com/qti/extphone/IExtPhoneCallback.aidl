@@ -56,6 +56,7 @@ import com.qti.extphone.Status;
 import com.qti.extphone.Token;
 import com.qti.extphone.UpperLayerIndInfo;
 import com.qti.extphone.ECallLocationInfo;
+import com.qti.extphone.ECallVehicleIdentificationNumber;
 import com.qti.extphone.HlapTimerStatusResponse;
 import com.qti.extphone.ECallConfig;
 
@@ -417,7 +418,8 @@ interface IExtPhoneCallback {
      * @param - status SUCCESS/FAILURE based on the modem result code
      * @param - errorCode
      */
-    void onSetECallOperatingModeResponse(int slotId, in Token token, in Status status, int errorCode);
+    void onSetECallOperatingModeResponse(int slotId, in Token token, in Status status,
+            int errorCode);
 
     /**
      * Response to GetECallOperatingMode
@@ -428,7 +430,8 @@ interface IExtPhoneCallback {
      * @param - errorCode
      * @param - oprtMode operating mode value
      */
-    void onGetECallOperatingModeResponse(int slotId, in Token token, in Status status, int errorCode, int oprtMode);
+    void onGetECallOperatingModeResponse(int slotId, in Token token, in Status status,
+            int errorCode, int oprtMode);
 
     /**
      * Indication sent when operation mode is changed
@@ -449,7 +452,8 @@ interface IExtPhoneCallback {
      * @param - errorCode
      * @param - msdDataResult to get the state of MSD info
      */
-    void onSetECallConfigResponse(int slotId, in Token token, in Status status, int errorCode, int msdDataResult);
+    void onSetECallConfigResponse(int slotId, in Token token, in Status status, int errorCode,
+            int msdDataResult);
 
     /**
      * Response to UpdateECallLocationInfo
@@ -459,7 +463,8 @@ interface IExtPhoneCallback {
      * @param - status SUCCESS/FAILURE based on the modem result code
      * @param - errorCode
      */
-    void onUpdateECallLocationInfoResponse(int slotId, in Token token, in Status status, int errorCode);
+    void onUpdateECallLocationInfoResponse(int slotId, in Token token, in Status status,
+            int errorCode);
 
     /**
      * Indication sent when ecall status change needs to be notified
@@ -469,7 +474,8 @@ interface IExtPhoneCallback {
      * @param - status SUCCESS/FAILURE based on the modem result code
      * @param - msdTransmissionStatus to get the MSD transmission status
      */
-    void onECallStatusChange(int slotId, in Token token, in Status status, int msdTransmissionStatus);
+    void onECallStatusChange(int slotId, in Token token, in Status status,
+            int msdTransmissionStatus);
 
     /**
      * Indication sent when MSD is requested
@@ -499,7 +505,8 @@ interface IExtPhoneCallback {
      * @param - errorCode
      * @param - t10Timer value
      */
-    void onGetECallT10TimerResponse(int slotId, in Token token, in Status status, int errorCode, int t10Timer);
+    void onGetECallT10TimerResponse(int slotId, in Token token, in Status status, int errorCode,
+            int t10Timer);
 
     /**
      * Response to GetECallHlapTimerStatus
@@ -510,8 +517,8 @@ interface IExtPhoneCallback {
      * @param - errorCode
      * @param - HlapTimerStatusResponse will fetch latest timer status
      */
-    void onGetECallHlapTimerStatusResponse(int slotId, in Token token, in Status status, int errorCode,
-            in HlapTimerStatusResponse hlapTimerStatusResponse);
+    void onGetECallHlapTimerStatusResponse(int slotId, in Token token, in Status status,
+            int errorCode, in HlapTimerStatusResponse hlapTimerStatusResponse);
 
     /**
      * Indication sent when hlap timer status has changed
@@ -546,4 +553,37 @@ interface IExtPhoneCallback {
      */
     void onGetECallEfsVoiceConfigResponse(int slotId, in Token token, in Status status,
              int errorCode, in ECallConfig ecallConfig);
+
+    /**
+     * Response to updateVehiclePropulsionStorage
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the token received in updateVehiclePropulsionStorage
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     */
+    void onUpdateVehiclePropulsionStorageResponse(int slotId, in Token token, in Status status,
+             int errorCode);
+
+    /**
+     * Response to updateECallVehicleIdentificationNumber
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the token received in updateECallVehicleIdentificationNumber
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     */
+    void onUpdateECallVehicleIdentificationNumberResponse(int slotId, in Token token,
+             in Status status, int errorCode);
+
+    /**
+     * Response to updateECallNumberOfPassengers
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the token received in updateECallNumberOfPassengers
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     */
+    void onUpdateECallNumberOfPassengersResponse(int slotId, in Token token, in Status status,
+             int errorCode);
 }

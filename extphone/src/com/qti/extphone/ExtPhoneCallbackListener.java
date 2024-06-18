@@ -93,6 +93,9 @@ public class ExtPhoneCallbackListener {
     public static final int EVENT_ECALL_HLAP_TIMER_STATUS_CHANGE = 53;
     public static final int EVENT_ECALL_SET_EFS_VOICE_CONFIG= 54;
     public static final int EVENT_ECALL_GET_EFS_VOICE_CONFIG = 55;
+    public static final int EVENT_ECALL_UPDATE_VEHICLE_PROPULSION_STORAGE = 56;
+    public static final int EVENT_ECALL_UPDATE_VEHICLE_IDENTIFICATION_NUMBER = 57;
+    public static final int EVENT_ECALL_UPDATE_VEHICLE_NUMBER_OF_PASSENGERS = 58;
 
     private Handler mHandler;
     IExtPhoneCallback mCallback = new IExtPhoneCallbackStub(this);
@@ -684,7 +687,40 @@ public class ExtPhoneCallbackListener {
                             Log.e(TAG, "EVENT_ECALL_GET_EFS_VOICE_CONFIG : Exception = " + e);
                         }
                         break;
-
+                    case EVENT_ECALL_UPDATE_VEHICLE_PROPULSION_STORAGE :
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onUpdateVehiclePropulsionStorageResponse(
+                                    result.mSlotId, result.mToken, result.mStatus, result.mError);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_UPDATE_VEHICLE_PROPULSION_STORAGE: " +
+                                    " Exception: " + e.toString());
+                        }
+                        break;
+                    case EVENT_ECALL_UPDATE_VEHICLE_IDENTIFICATION_NUMBER :
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.
+                                    onUpdateECallVehicleIdentificationNumberResponse(
+                                    result.mSlotId, result.mToken, result.mStatus, result.mError);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_UPDATE_VEHICLE_IDENTIFICATION_NUMBER: " +
+                                    " Exception: " + e.toString());
+                        }
+                        break;
+                    case EVENT_ECALL_UPDATE_VEHICLE_NUMBER_OF_PASSENGERS :
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onUpdateECallNumberOfPassengersResponse(
+                                    result.mSlotId, result.mToken, result.mStatus, result.mError);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_UPDATE_VEHICLE_NUMBER_OF_PASSENGERS: " +
+                                    " Exception: " + e.toString());
+                        }
+                        break;
                     default :
                         Log.d(TAG, "default : " + msg.what);
                 }
@@ -1005,6 +1041,24 @@ public class ExtPhoneCallbackListener {
         Log.d(TAG, "UNIMPLEMENTED: onGetECallEfsVoiceConfigResponse: slotId: " + slotId + " token: "
                 + token + " status " + status + " errorCode = " + errorCode +
                 " ecallConfig " + ecallConfig);
+    }
+
+    public void onUpdateVehiclePropulsionStorageResponse(int slotId, Token token, Status status,
+             int errorCode) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onUpdateVehiclePropulsionStorageResponse: slotId: " + slotId +
+                 " token: " + token + " status:" + status + " errorCode: " + errorCode);
+    }
+
+    public void onUpdateECallVehicleIdentificationNumberResponse(int slotId, Token token,
+             Status status, int errorCode) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onUpdateECallVehicleIdentificationNumberResponse: slotId: " +
+                  slotId + " token: " + token + " status" + status + " errorCode: " + errorCode);
+    }
+
+    public void onUpdateECallNumberOfPassengersResponse(int slotId, Token token, Status status,
+             int errorCode) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onUpdateECallNumberOfPassengersResponse: slotId: " + slotId +
+                 " token: " + token + " status: " + status + " errorCode: " + errorCode);
     }
 
     private static class IExtPhoneCallbackStub extends IExtPhoneCallback.Stub {
@@ -1335,41 +1389,62 @@ public class ExtPhoneCallbackListener {
         @Override
         public void onSetECallT10TimerResponse(int slotId, Token token, Status status, int errorCode) throws
                 RemoteException {
-            send(EVENT_ECALL_SET_T10_TIMER , 0, 0, new Result(slotId, token, status, errorCode, 0));
+            send(EVENT_ECALL_SET_T10_TIMER, 0, 0, new Result(slotId, token, status, errorCode, 0));
         }
 
         @Override
         public void onGetECallT10TimerResponse(int slotId, Token token, Status status,int errorCode,
                 int t10Timer) throws RemoteException {
-            send(EVENT_ECALL_GET_T10_TIMER , 0, 0, new Result(slotId, token, status, errorCode, t10Timer));
+            send(EVENT_ECALL_GET_T10_TIMER, 0, 0, new Result(slotId, token, status, errorCode, t10Timer));
         }
 
         @Override
         public void onGetECallHlapTimerStatusResponse(int slotId, Token token, Status status,int errorCode,
                 HlapTimerStatusResponse hlapTimerStatusResponse) throws RemoteException {
-            send(EVENT_ECALL_GET_HLAP_TIMER_STATUS , 0, 0, new Result(slotId, token, status,
+            send(EVENT_ECALL_GET_HLAP_TIMER_STATUS, 0, 0, new Result(slotId, token, status,
                 errorCode, hlapTimerStatusResponse));
         }
 
         @Override
         public void onECallHlapTimerStatusChange(int slotId, Token token, Status status, HlapTimerStatusResponse
                 hlapTimerStatusResponse) throws RemoteException {
-            send(EVENT_ECALL_HLAP_TIMER_STATUS_CHANGE , 0, 0, new Result(slotId, token, status,
+            send(EVENT_ECALL_HLAP_TIMER_STATUS_CHANGE, 0, 0, new Result(slotId, token, status,
                 0, hlapTimerStatusResponse));
         }
 
         @Override
         public void onSetECallEfsVoiceConfigResponse(int slotId, Token token, Status status,
                  int errorCode) throws RemoteException {
-            send(EVENT_ECALL_SET_EFS_VOICE_CONFIG , 0, 0, new Result(slotId, token, status,
+            send(EVENT_ECALL_SET_EFS_VOICE_CONFIG, 0, 0, new Result(slotId, token, status,
                 errorCode, 0));
         }
 
         @Override
         public void onGetECallEfsVoiceConfigResponse(int slotId, Token token, Status status,
                  int errorCode, ECallConfig ecallConfig) throws RemoteException {
-            send(EVENT_ECALL_GET_EFS_VOICE_CONFIG , 0, 0, new Result(slotId, token, status,
+            send(EVENT_ECALL_GET_EFS_VOICE_CONFIG, 0, 0, new Result(slotId, token, status,
                 errorCode, ecallConfig));
+        }
+
+        @Override
+        public void onUpdateVehiclePropulsionStorageResponse(int slotId, Token token, Status status,
+                 int errorCode) throws RemoteException {
+            send(EVENT_ECALL_UPDATE_VEHICLE_PROPULSION_STORAGE, 0, 0, new Result(slotId, token,
+                status, errorCode, null));
+        }
+
+        @Override
+        public void onUpdateECallVehicleIdentificationNumberResponse(int slotId, Token token,
+                 Status status, int errorCode) throws RemoteException {
+            send(EVENT_ECALL_UPDATE_VEHICLE_IDENTIFICATION_NUMBER, 0, 0, new Result(slotId, token,
+                status, errorCode, null));
+        }
+
+        @Override
+        public void onUpdateECallNumberOfPassengersResponse(int slotId, Token token, Status status,
+                 int errorCode) throws RemoteException {
+            send(EVENT_ECALL_UPDATE_VEHICLE_NUMBER_OF_PASSENGERS, 0, 0, new Result(slotId, token,
+                status, errorCode, null));
         }
 
         class Result {

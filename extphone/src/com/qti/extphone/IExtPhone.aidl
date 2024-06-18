@@ -51,6 +51,7 @@ import com.qti.extphone.QtiSimType;
 import com.qti.extphone.ECallConfig;
 import com.qti.extphone.Token;
 import com.qti.extphone.ECallLocationInfo;
+import com.qti.extphone.ECallVehicleIdentificationNumber;
 
 interface IExtPhone {
 
@@ -720,4 +721,35 @@ interface IExtPhone {
     * Response function is IExtPhoneCallback#onGetECallEfsVoiceConfigResponse
     */
     Token getECallEfsVoiceConfig(int slotId, in Client client);
+
+    /**
+    * Update vehicle Propulsion Storage information for ECall MSD
+    * @param - slotId slot ID
+    * @param - propulsionMode containing the propulsion mode
+    * @param client - Client registered with package name to receive callbacks.
+    *
+    * Response function is IExtPhoneCallback#onUpdateVehiclePropulsionStorageResponse
+    */
+    Token updateVehiclePropulsionStorage(int slotId, int propulsionMode, in Client client);
+
+    /**
+    * Update Vehicle Identification Number information for ECall MSD
+    * @param - slotId slot ID
+    * @param - ECallVehicleIdentificationNumber containing all vehicle information
+    * @param client - Client registered with package name to receive callbacks.
+    *
+    * Response function is IExtPhoneCallback#onUpdateECallVehicleIdentificationNumberResponse
+    */
+    Token updateECallVehicleIdentificationNumber(int slotId, in ECallVehicleIdentificationNumber
+        eCallVehicleIdNumber, in Client client);
+
+    /**
+    * Update vehicle passenger count information for ECall MSD
+    * @param - slotId slot ID
+    * @param - numOfPassengers containd number of passensgers on vehicle.
+    * @param client - Client registered with package name to receive callbacks.
+    *
+    * Response function is IExtPhoneCallback#onUpdateECallNumberOfPassengersResponse
+    */
+    Token updateECallNumberOfPassengers(int slotId, int numOfPassengers, in Client client);
 }
