@@ -30,7 +30,7 @@
 /*
  * Changes from Qualcomm Innovation Center, Inc. are provided under the following license:
  *
- * Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 
@@ -52,6 +52,7 @@ import com.qti.extphone.ECallConfig;
 import com.qti.extphone.Token;
 import com.qti.extphone.ECallLocationInfo;
 import com.qti.extphone.ECallVehicleIdentificationNumber;
+import com.qti.extphone.NasTimerReset;
 
 interface IExtPhone {
 
@@ -761,4 +762,15 @@ interface IExtPhone {
     * Response function is IExtPhoneCallback#onRequestNasDeregistrationResponse
     */
     Token requestNasDeregistration(int slotId, in Client client);
+
+    /**
+    * Reset NAS timer
+    * @param - slotId slot ID
+    * @param - NasTimerReset containing which timer to be reset with duration in seconds
+    * @param client - Client registered with package name to receive callbacks.
+    *
+    * Response function is IExtPhoneCallback#onRequestNasTimerResetResponse
+    */
+    Token requestNasTimerReset(int slotId, in NasTimerReset nasTimerReset,
+        in Client client);
 }

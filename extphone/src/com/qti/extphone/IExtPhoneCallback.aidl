@@ -30,7 +30,7 @@
 /*
  * Changes from Qualcomm Innovation Center, Inc. are provided under the following license:
  *
- * Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 
@@ -596,5 +596,16 @@ interface IExtPhoneCallback {
      * @param - errorCode
      */
     void onRequestNasDeregistrationResponse(int slotId, in Token token, in Status status,
+           int errorCode);
+
+    /**
+     * Response to requestNasTimerReset
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in requestNasTimerReset
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     */
+    void onRequestNasTimerResetResponse(int slotId, in Token token, in Status status,
            int errorCode);
 }

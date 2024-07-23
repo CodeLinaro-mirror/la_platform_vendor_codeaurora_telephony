@@ -97,6 +97,7 @@ public class ExtPhoneCallbackListener {
     public static final int EVENT_ECALL_UPDATE_VEHICLE_IDENTIFICATION_NUMBER = 57;
     public static final int EVENT_ECALL_UPDATE_VEHICLE_NUMBER_OF_PASSENGERS = 58;
     public static final int EVENT_ECALL_NAS_DEREGISTER = 59;
+    public static final int EVENT_ECALL_NAS_RESET_TIMER = 60;
 
     private Handler mHandler;
     IExtPhoneCallback mCallback = new IExtPhoneCallbackStub(this);
@@ -753,6 +754,16 @@ public class ExtPhoneCallbackListener {
                         } catch (RemoteException e) {
                             Log.e(TAG, "EVENT_ECALL_NAS_DEREGISTER : Exception = " + e);
                         }
+                    case EVENT_ECALL_NAS_RESET_TIMER:
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onRequestNasTimerResetResponse(
+                                    result.mSlotId, result.mToken, result.mStatus,
+                                    result.mError);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_NAS_RESET_TIMER : Exception = " + e);
+                        }
                     default :
                         Log.d(TAG, "default : " + msg.what);
                 }
@@ -1096,6 +1107,12 @@ public class ExtPhoneCallbackListener {
     public void onRequestNasDeregistrationResponse(int slotId, Token token, Status status,
              int errorCode) throws RemoteException {
         Log.d(TAG, "UNIMPLEMENTED: onRequestNasDeregistrationResponse: slotId: " + slotId +
+                 " token: " + token +" status: " + status + " errorCode: " + errorCode);
+    }
+
+    public void onRequestNasTimerResetResponse(int slotId, Token token ,Status status,
+             int errorCode) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onRequestNasTimerResetResponse: slotId = " + slotId +
                  " token: " + token +" status: " + status + " errorCode: " + errorCode);
     }
 
@@ -1489,6 +1506,13 @@ public class ExtPhoneCallbackListener {
         public void onRequestNasDeregistrationResponse(int slotId, Token token, Status status,
                  int errorCode) throws RemoteException {
             send(EVENT_ECALL_NAS_DEREGISTER, 0, 0, new Result(slotId, token, status,
+                errorCode, null));
+        }
+
+        @Override
+        public void onRequestNasTimerResetResponse(int slotId, Token token, Status status,
+                 int errorCode) throws RemoteException {
+            send(EVENT_ECALL_NAS_RESET_TIMER, 0, 0, new Result(slotId, token, status,
                 errorCode, null));
         }
 

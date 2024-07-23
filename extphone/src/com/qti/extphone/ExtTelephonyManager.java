@@ -53,6 +53,7 @@ import com.qti.extphone.MsimPreference;
 import com.qti.extphone.ECallConfig;
 import com.qti.extphone.ECallLocationInfo;
 import com.qti.extphone.ECallVehicleIdentificationNumber;
+import com.qti.extphone.NasTimerReset;
 
 import java.lang.Integer;
 import java.util.ArrayList;
@@ -1420,6 +1421,25 @@ public class ExtTelephonyManager {
         }
         return token;
     }
+
+    public Token requestNasTimerReset(int slot, NasTimerReset nasTimerReset,
+            Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, "requestNasTimerReset service not connected!");
+            return token;
+        }
+        try {
+            Log.d(LOG_TAG, "requestNasTimerReset nasTimerReset " +
+                    nasTimerReset.toString());
+            token = mExtTelephonyService.requestNasTimerReset(slot,
+                    nasTimerReset, client);
+        } catch (RemoteException e){
+            Log.e(LOG_TAG, "requestNasTimerReset, remote exception"+ e.toString());
+        }
+        return token;
+    }
+
 
     private void log(String str) {
         if (DBG) {
