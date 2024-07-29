@@ -52,6 +52,7 @@ import android.util.Log;
 import com.qti.extphone.MsimPreference;
 import com.qti.extphone.ECallConfig;
 import com.qti.extphone.ECallLocationInfo;
+import com.qti.extphone.ECallVehicleIdentificationNumber;
 
 import java.lang.Integer;
 import java.util.ArrayList;
@@ -1356,6 +1357,52 @@ public class ExtTelephonyManager {
             token = mExtTelephonyService.getECallEfsVoiceConfig(slot, client);
         } catch (RemoteException e) {
             Log.e(LOG_TAG, "getECallEfsVoiceConfig, remote exception", e);
+        }
+        return token;
+    }
+
+    public Token updateVehiclePropulsionStorage(int slot, int propulsionMode, Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, "updateVehiclePropulsionStorage service not connected!");
+            return token;
+        }
+        try {
+            token = mExtTelephonyService.updateVehiclePropulsionStorage(slot,
+                    propulsionMode, client);
+        } catch (RemoteException e){
+            Log.e(LOG_TAG, "updateVehiclePropulsionStorage, remote exception" + e.toString());
+        }
+        return token;
+    }
+
+    public Token updateECallVehicleIdentificationNumber(int slot, ECallVehicleIdentificationNumber
+            eCallVehicleIdNumber, Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, "updateECallVehicleIdentificationNumber service not connected!");
+            return token;
+        }
+        try {
+            token = mExtTelephonyService.updateECallVehicleIdentificationNumber(slot,
+                    eCallVehicleIdNumber, client);
+        } catch (RemoteException e){
+            Log.e(LOG_TAG, "updateECallVehicleIdentificationNumber, remote exception" + e.toString());
+        }
+        return token;
+    }
+
+    public Token updateECallNumberOfPassengers(int slot, int numOfPassengers, Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, "updateECallNumberOfPassengers service not connected!");
+            return token;
+        }
+        try {
+            token = mExtTelephonyService.updateECallNumberOfPassengers(slot,
+                    numOfPassengers, client);
+        } catch (RemoteException e){
+            Log.e(LOG_TAG, "updateECallNumberOfPassengers, remote exception" + e.toString());
         }
         return token;
     }
