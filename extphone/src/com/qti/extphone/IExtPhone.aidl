@@ -752,4 +752,13 @@ interface IExtPhone {
     * Response function is IExtPhoneCallback#onUpdateECallNumberOfPassengersResponse
     */
     Token updateECallNumberOfPassengers(int slotId, int numOfPassengers, in Client client);
+
+    /**
+    * Deregister from network
+    * @param - slotId slot ID
+    * @param client - Client registered with package name to receive callbacks.
+    *
+    * Response function is IExtPhoneCallback#onRequestNasDeregistrationResponse
+    */
+    Token requestNasDeregistration(int slotId, in Client client);
 }

@@ -1407,6 +1407,20 @@ public class ExtTelephonyManager {
         return token;
     }
 
+    public Token requestNasDeregistration(int slot, Client client) {
+        Token token = null;
+        if (!isServiceConnected()) {
+            Log.e(LOG_TAG, "requestNasDeregistration service not connected!");
+            return token;
+        }
+        try {
+            token = mExtTelephonyService.requestNasDeregistration(slot, client);
+        } catch (RemoteException e) {
+            Log.e(LOG_TAG, "requestNasDeregistration, remote exception"+ e.toString());
+        }
+        return token;
+    }
+
     private void log(String str) {
         if (DBG) {
             Log.d(LOG_TAG, str);
