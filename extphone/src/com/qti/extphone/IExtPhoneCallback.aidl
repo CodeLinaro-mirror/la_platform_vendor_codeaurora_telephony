@@ -586,4 +586,15 @@ interface IExtPhoneCallback {
      */
     void onUpdateECallNumberOfPassengersResponse(int slotId, in Token token, in Status status,
              int errorCode);
+
+    /**
+     * Response to requestNasDeregistration
+     *
+     * @param - slotId on which the persoSubState changed
+     * @param - token is the same token which is received in requestNasDeregistration
+     * @param - status SUCCESS/FAILURE based on the modem result code
+     * @param - errorCode
+     */
+    void onRequestNasDeregistrationResponse(int slotId, in Token token, in Status status,
+           int errorCode);
 }

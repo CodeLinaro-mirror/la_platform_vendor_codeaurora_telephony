@@ -398,4 +398,9 @@ public class ExtPhoneCallbackBase extends IExtPhoneCallback.Stub {
     public void onUpdateECallNumberOfPassengersResponse(int slotId, Token token, Status status,
              int errorCode) throws RemoteException {
     }
+
+    @Override
+    public void onRequestNasDeregistrationResponse(int slotId, Token token, Status status,
+            int errorCode) throws RemoteException {
+    }
 }

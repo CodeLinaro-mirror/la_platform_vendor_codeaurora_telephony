@@ -96,6 +96,7 @@ public class ExtPhoneCallbackListener {
     public static final int EVENT_ECALL_UPDATE_VEHICLE_PROPULSION_STORAGE = 56;
     public static final int EVENT_ECALL_UPDATE_VEHICLE_IDENTIFICATION_NUMBER = 57;
     public static final int EVENT_ECALL_UPDATE_VEHICLE_NUMBER_OF_PASSENGERS = 58;
+    public static final int EVENT_ECALL_NAS_DEREGISTER = 59;
 
     private Handler mHandler;
     IExtPhoneCallback mCallback = new IExtPhoneCallbackStub(this);
@@ -742,6 +743,16 @@ public class ExtPhoneCallbackListener {
                                     " Exception: " + e.toString());
                         }
                         break;
+                    case EVENT_ECALL_NAS_DEREGISTER:
+                        try {
+                            IExtPhoneCallbackStub.Result result =
+                                    (IExtPhoneCallbackStub.Result) msg.obj;
+                            ExtPhoneCallbackListener.this.onRequestNasDeregistrationResponse(
+                                    result.mSlotId, result.mToken, result.mStatus,
+                                    result.mError);
+                        } catch (RemoteException e) {
+                            Log.e(TAG, "EVENT_ECALL_NAS_DEREGISTER : Exception = " + e);
+                        }
                     default :
                         Log.d(TAG, "default : " + msg.what);
                 }
@@ -1080,6 +1091,12 @@ public class ExtPhoneCallbackListener {
              int errorCode) throws RemoteException {
         Log.d(TAG, "UNIMPLEMENTED: onUpdateECallNumberOfPassengersResponse: slotId: " + slotId +
                  " token: " + token + " status: " + status + " errorCode: " + errorCode);
+    }
+
+    public void onRequestNasDeregistrationResponse(int slotId, Token token, Status status,
+             int errorCode) throws RemoteException {
+        Log.d(TAG, "UNIMPLEMENTED: onRequestNasDeregistrationResponse: slotId: " + slotId +
+                 " token: " + token +" status: " + status + " errorCode: " + errorCode);
     }
 
     private static class IExtPhoneCallbackStub extends IExtPhoneCallback.Stub {
@@ -1466,6 +1483,13 @@ public class ExtPhoneCallbackListener {
                  int errorCode) throws RemoteException {
             send(EVENT_ECALL_UPDATE_VEHICLE_NUMBER_OF_PASSENGERS, 0, 0, new Result(slotId, token,
                 status, errorCode, null));
+        }
+
+        @Override
+        public void onRequestNasDeregistrationResponse(int slotId, Token token, Status status,
+                 int errorCode) throws RemoteException {
+            send(EVENT_ECALL_NAS_DEREGISTER, 0, 0, new Result(slotId, token, status,
+                errorCode, null));
         }
 
         class Result {
